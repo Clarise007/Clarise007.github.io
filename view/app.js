@@ -189,6 +189,7 @@ const MEDIA = [
   { c: 'games', t: 'Job Simulator', s: 0, y: '2016', a: 448280 },
   { c: 'games', t: 'KinitoPET', s: 0, y: '2024', a: 2075070 },
   { c: 'games', t: 'Melatonin', s: 0, y: '2022', a: 1585220 },
+  { c: 'games', t: 'Marvel’s Spider-Man Remastered', s: 0, y: '2022', a: 1817070 },
   { c: 'games', t: 'Marvel’s Spider-Man 2', s: 0, y: '2025', a: 2651280 },
   { c: 'games', t: 'Marvel’s Spider-Man: Miles Morales', s: 0, y: '2022', a: 1817190 },
   { c: 'games', t: 'Milk inside a bag of milk inside a bag of milk', s: 0, y: '2020', a: 1392820 },
@@ -224,6 +225,7 @@ const MEDIA = [
   { c: 'games', t: 'Schedule I', s: 0, y: '2025', a: 3164500 },
   { c: 'games', t: 'Shave & Stuff', s: 0, y: '2024', a: 2195400 },
   { c: 'games', t: 'Slime Rancher', s: 0, y: '2017', a: 433340 },
+  { c: 'games', t: 'Slime Rancher 2', s: 0, y: '2022', a: 1657630 },
   { c: 'games', t: 'Sons of the Forest', s: 0, y: '2024', a: 1326470 },
   { c: 'games', t: 'Stardew Valley', s: 0, y: '2016', a: 413150 },
   { c: 'games', t: 'Storyteller', s: 0, y: '2023', a: 1624540 },
@@ -379,6 +381,7 @@ document.body.insertAdjacentHTML('afterbegin',
         '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/></svg>' +
         '<span id="panelTitleText">' + cat.name + '</span>' +
       '</div>' +
+      '<div class="now-playing" id="nowPlaying" hidden></div>' +
       '<div class="cards" id="cards"></div>' +
     '</main>' +
     '<aside>' +
@@ -397,6 +400,7 @@ document.body.insertAdjacentHTML('afterbegin',
 
 const tabsEl = document.getElementById('tabs');
 const cardsEl = document.getElementById('cards');
+const nowPlayingEl = document.getElementById('nowPlaying');
 const statusListEl = document.getElementById('statusList');
 const searchInputEl = document.getElementById('searchInput');
 const searchClearEl = document.getElementById('searchClear');
@@ -589,8 +593,8 @@ function renderCards() {
 }
 
 /* === ПОСТЕРЫ ИГР: перебор вариантов === */
-function loadGameCovers() {
-  Array.prototype.forEach.call(cardsEl.querySelectorAll('img.cover-img[data-poster]'), function (img) {
+function loadGameCovers(root) {
+  Array.prototype.forEach.call((root || cardsEl).querySelectorAll('img[data-poster]'), function (img) {
     let list = [];
     try { list = JSON.parse(img.dataset.poster); } catch (e) { list = []; }
     let step = 0;
@@ -761,10 +765,61 @@ async function loadCovers() {
   });
 }
 
+/* === STEAM: «СЕЙЧАС ИГРАЮ»
+   data/steam.json обновляет GitHub Actions (раз в 20 минут),
+   ключ Steam API не нужен — берётся открытый XML-фид профиля. */
+function timeAgo(iso) {
+  const t = Date.parse(iso);
+  if (isNaN(t)) return '';
+  const min = Math.floor((Date.now() - t) / 60000);
+  if (min < 1) return 'только что';
+  if (min < 60) return min + ' мин назад';
+  const h = Math.floor(min / 60);
+  if (h < 24) return h + ' ч назад';
+  return Math.floor(h / 24) + ' дн назад';
+}
+
+function renderSteam(data) {
+  const game = data && data.game;
+  const online = !!(data && data.online);
+  const label = game ? 'Сейчас играю' : (online ? 'В сети' : 'Не в сети');
+  const title = game ? game.name : (online ? 'Steam · не в игре' : 'Steam · офлайн');
+  const href = (game && game.link) || 'https://steamcommunity.com/id/Clarise007/';
+  const poster = game && game.appid
+    ? [steamCover(game.appid), steamCover1x(game.appid), steamHero(game.appid), steamHeader(game.appid)]
+    : null;
+  const updated = data && data.updated ? timeAgo(data.updated) : '';
+
+  nowPlayingEl.innerHTML =
+    '<div class="np-cover">' +
+      (poster
+        ? '<img class="np-img" data-poster=\'' + JSON.stringify(poster) + '\' alt="" />'
+        : ICONS.games) +
+    '</div>' +
+    '<div class="np-body">' +
+      '<div class="np-label"><span class="status-dot" style="background:' + (online ? '#4ade80' : '#6b7280') + '"></span>' + label + '</div>' +
+      '<a class="np-title" href="' + href + '" target="_blank" rel="noopener noreferrer">' + title + '</a>' +
+      (updated ? '<div class="np-meta">Steam · обновлено ' + updated + '</div>' : '') +
+    '</div>';
+
+  nowPlayingEl.hidden = false;
+  loadGameCovers(nowPlayingEl);
+}
+
+async function loadSteam() {
+  if (!nowPlayingEl || cat.id !== 'games') return;
+  try {
+    const res = await fetch(ROOT + 'data/steam.json', { cache: 'no-store' });
+    if (!res.ok) return;
+    renderSteam(await res.json());
+  } catch (e) { /* локальный файл или офлайн — блок просто остаётся скрытым */ }
+}
+
 function renderAll() {
   renderTabs();
   renderStatuses();
   renderCards();
+  loadSteam();
 }
 
 searchInputEl.addEventListener('input', function () {
