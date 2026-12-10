@@ -139,6 +139,7 @@ const MEDIA = [
      Panty & Stocking и New Panty & Stocking — так же, двумя блоками */
   { c: 'anime', t: 'Cyberpunk: Edgerunners', y: '2022', s: 0, link: 'https://animix.lol/anime/1310' },
   { c: 'anime', t: 'Cyberpunk: Edgerunners 2', y: '2026', s: 0, link: 'https://animix.lol/anime/1310' },
+  { c: 'anime', t: 'Cosmic Princess Kaguya!', y: '2026', s: 0, img: 'https://image.tmdb.org/t/p/original/9I9cM38gecZcwJ0C6r0cwfvtPJP.jpg', link: 'https://www.netflix.com/title/81756595' },
   { c: 'anime', t: 'Mahou Shoujo ni Akogarete', y: '2024', s: 0, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT9cdAhP_g9tbRHRqq0cBgDEganIhB5hsC_P4E7McI530-RhhCgLgAjEHQ&s=10', link: 'https://animix.lol/anime/3571/' },
   { c: 'anime', t: 'Mahou Shoujo ni Akogarete 2', y: 'анонс', s: 2, img: 'https://media.kitsu.app/anime/49270/poster_image/large-90d2a9ce9e2b01bf5f236af88549b9d7.jpeg', nolink: true },
   { c: 'anime', t: 'New Panty & Stocking with Garterbelt', y: '2025', s: 0, img: 'https://static.tvmaze.com/uploads/images/medium_portrait/572/1431026.jpg', link: 'https://animix.lol/anime/3886/' },
@@ -341,7 +342,8 @@ const MEDIA = [
   { c: 'playlists', t: 'Bloodlust', desc: 'Heavy and Ruthless', img: 'https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da84fae56f4d79c0ae1261ec98b2', sq: true, link: 'https://open.spotify.com/playlist/1kPn6wffXF1BIq11Sr9zhK' },
   { c: 'playlists', t: 'Scream', desc: 'Soft and Emotional', img: 'https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da8445f7c6249388b607678ce96b', sq: true, link: 'https://open.spotify.com/playlist/7BBzfumYRUfi4IiN9XrgeR' },
   { c: 'playlists', t: 'Loser', desc: 'Loser Core', img: 'https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da8424868485714eb230c1d90d2f', sq: true, link: 'https://open.spotify.com/playlist/6b6NmJbuUqmI9v6WjIPS80' },
-  { c: 'playlists', t: 'Lo-fi', desc: 'Quiet Life', img: 'https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da84f30d8c6be3e14e4b3698706f', sq: true, link: 'https://open.spotify.com/playlist/5sm87ajAgxSm9lYU6GTpui' }
+  { c: 'playlists', t: 'Lo-fi', desc: 'Quiet Life', img: 'https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da84f30d8c6be3e14e4b3698706f', sq: true, link: 'https://open.spotify.com/playlist/5sm87ajAgxSm9lYU6GTpui' },
+  { c: 'playlists', t: 'Bitch', desc: 'Bitches vibes', img: 'https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da8403e2401ffbef6ac0513ae294', sq: true, link: 'https://open.spotify.com/playlist/6mFY4Dq0oFCxhWOz2gb7t2' }
 
 ];
 /* === СТРАНИЦА ===
@@ -381,7 +383,6 @@ document.body.insertAdjacentHTML('afterbegin',
         '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/></svg>' +
         '<span id="panelTitleText">' + cat.name + '</span>' +
       '</div>' +
-      '<div class="now-playing" id="nowPlaying" hidden></div>' +
       '<div class="cards" id="cards"></div>' +
     '</main>' +
     '<aside>' +
@@ -400,7 +401,6 @@ document.body.insertAdjacentHTML('afterbegin',
 
 const tabsEl = document.getElementById('tabs');
 const cardsEl = document.getElementById('cards');
-const nowPlayingEl = document.getElementById('nowPlaying');
 const statusListEl = document.getElementById('statusList');
 const searchInputEl = document.getElementById('searchInput');
 const searchClearEl = document.getElementById('searchClear');
@@ -765,61 +765,10 @@ async function loadCovers() {
   });
 }
 
-/* === STEAM: «СЕЙЧАС ИГРАЮ»
-   data/steam.json обновляет GitHub Actions (раз в 20 минут),
-   ключ Steam API не нужен — берётся открытый XML-фид профиля. */
-function timeAgo(iso) {
-  const t = Date.parse(iso);
-  if (isNaN(t)) return '';
-  const min = Math.floor((Date.now() - t) / 60000);
-  if (min < 1) return 'только что';
-  if (min < 60) return min + ' мин назад';
-  const h = Math.floor(min / 60);
-  if (h < 24) return h + ' ч назад';
-  return Math.floor(h / 24) + ' дн назад';
-}
-
-function renderSteam(data) {
-  const game = data && data.game;
-  const online = !!(data && data.online);
-  const label = game ? 'Сейчас играю' : (online ? 'В сети' : 'Не в сети');
-  const title = game ? game.name : (online ? 'Steam · не в игре' : 'Steam · офлайн');
-  const href = (game && game.link) || 'https://steamcommunity.com/id/Clarise007/';
-  const poster = game && game.appid
-    ? [steamCover(game.appid), steamCover1x(game.appid), steamHero(game.appid), steamHeader(game.appid)]
-    : null;
-  const updated = data && data.updated ? timeAgo(data.updated) : '';
-
-  nowPlayingEl.innerHTML =
-    '<div class="np-cover">' +
-      (poster
-        ? '<img class="np-img" data-poster=\'' + JSON.stringify(poster) + '\' alt="" />'
-        : ICONS.games) +
-    '</div>' +
-    '<div class="np-body">' +
-      '<div class="np-label"><span class="status-dot" style="background:' + (online ? '#4ade80' : '#6b7280') + '"></span>' + label + '</div>' +
-      '<a class="np-title" href="' + href + '" target="_blank" rel="noopener noreferrer">' + title + '</a>' +
-      (updated ? '<div class="np-meta">Steam · обновлено ' + updated + '</div>' : '') +
-    '</div>';
-
-  nowPlayingEl.hidden = false;
-  loadGameCovers(nowPlayingEl);
-}
-
-async function loadSteam() {
-  if (!nowPlayingEl || cat.id !== 'games') return;
-  try {
-    const res = await fetch(ROOT + 'data/steam.json', { cache: 'no-store' });
-    if (!res.ok) return;
-    renderSteam(await res.json());
-  } catch (e) { /* локальный файл или офлайн — блок просто остаётся скрытым */ }
-}
-
 function renderAll() {
   renderTabs();
   renderStatuses();
   renderCards();
-  loadSteam();
 }
 
 searchInputEl.addEventListener('input', function () {
