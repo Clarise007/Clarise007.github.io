@@ -137,13 +137,14 @@ const MEDIA = [
   /* --- АНИМЕ
      Cyberpunk: Edgerunners и его продолжение — два отдельных блока (сезоны),
      Panty & Stocking и New Panty & Stocking — так же, двумя блоками */
-  { c: 'anime', t: 'Cyberpunk: Edgerunners', y: '2022', s: 0, link: 'https://animix.lol/anime/1310' },
-  { c: 'anime', t: 'Cyberpunk: Edgerunners 2', y: '2026', s: 0, link: 'https://animix.lol/anime/1310' },
-  { c: 'anime', t: 'Cosmic Princess Kaguya!', y: '2026', s: 0, img: 'https://image.tmdb.org/t/p/original/9I9cM38gecZcwJ0C6r0cwfvtPJP.jpg', link: 'https://www.netflix.com/title/81756595' },
-  { c: 'anime', t: 'Mahou Shoujo ni Akogarete', y: '2024', s: 0, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT9cdAhP_g9tbRHRqq0cBgDEganIhB5hsC_P4E7McI530-RhhCgLgAjEHQ&s=10', link: 'https://animix.lol/anime/3571/' },
-  { c: 'anime', t: 'Mahou Shoujo ni Akogarete 2', y: 'анонс', s: 2, img: 'https://media.kitsu.app/anime/49270/poster_image/large-90d2a9ce9e2b01bf5f236af88549b9d7.jpeg', nolink: true },
-  { c: 'anime', t: 'New Panty & Stocking with Garterbelt', y: '2025', s: 0, img: 'https://static.tvmaze.com/uploads/images/medium_portrait/572/1431026.jpg', link: 'https://animix.lol/anime/3886/' },
-  { c: 'anime', t: 'Panty & Stocking with Garterbelt', y: '2010', s: 0, img: 'https://static.tvmaze.com/uploads/images/medium_portrait/57/144822.jpg', link: 'https://animix.lol/anime/3886/' },
+  { c: 'anime', t: 'Cyberpunk: Edgerunners', y: '2022', s: 0, img: 'https://static.yani.tv/posters/full/1636990693.jpg', link: 'https://ru.yummy-ani.me/catalog/item/kiberpank-beguschie-po-krayu' },
+  { c: 'anime', t: 'Cyberpunk: Edgerunners 2', y: '2026', s: 0, img: 'https://static.yani.tv/posters/full/1636973615.jpg', link: 'https://old.yummyani.me/catalog/item/kiberpank-beguschie-po-krayu-2' },
+  { c: 'anime', t: 'Cosmic Princess Kaguya!', y: '2026', s: 0, img: 'https://static.yani.tv/posters/full/1636898820.jpg', link: 'https://old.yummyani.me/catalog/item/superprincessa-kaguya' },
+  { c: 'anime', t: 'Mahou Shoujo ni Akogarete', y: '2024', s: 0, img: 'https://static.yani.tv/posters/full/1636696526.jpg', link: 'https://ru.yummy-ani.me/catalog/item/stanovyas-volshebnitsey' },
+  { c: 'anime', t: 'Mahou Shoujo ni Akogarete 2', y: 'анонс', s: 2, img: 'https://static.yani.tv/posters/full/1636991872.jpg', link: 'https://old.yummyani.me/catalog/item/stanovyas-volshebnitsey-2' },
+  { c: 'anime', t: 'New Panty & Stocking with Garterbelt', y: '2025', s: 0, img: 'https://static.yani.tv/posters/full/1636842786.jpg', link: 'https://ru.yummy-ani.me/catalog/item/truska-chulko-presvyatoy-podvyaz-2' },
+  { c: 'anime', t: 'Panty & Stocking with Garterbelt', y: '2010', s: 0, img: 'https://static.yani.tv/posters/full/1636866434.jpg', link: 'https://old.yummyani.me/catalog/item/trus-ka-chulko-i-presvyatoj-podvyaz' },
+  { c: 'anime', t: 'Парень, которым она увлечена, на самом деле не парень', y: '2027', s: 2, img: 'https://static.yani.tv/posters/full/1636959455.jpg', link: 'https://old.yummyani.me/catalog/item/paren-kotorim-ona-uvlechena-na-samom-dele-ne-paren-2026-12-10' },
 
   /* --- ИГРЫ
      a — Steam appid: из него строится ссылка на магазин и вертикальный баннер
@@ -343,7 +344,8 @@ const MEDIA = [
   { c: 'playlists', t: 'Scream', desc: 'Soft and Emotional', img: 'https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da8445f7c6249388b607678ce96b', sq: true, link: 'https://open.spotify.com/playlist/7BBzfumYRUfi4IiN9XrgeR' },
   { c: 'playlists', t: 'Loser', desc: 'Loser Core', img: 'https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da8424868485714eb230c1d90d2f', sq: true, link: 'https://open.spotify.com/playlist/6b6NmJbuUqmI9v6WjIPS80' },
   { c: 'playlists', t: 'Lo-fi', desc: 'Quiet Life', img: 'https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da84f30d8c6be3e14e4b3698706f', sq: true, link: 'https://open.spotify.com/playlist/5sm87ajAgxSm9lYU6GTpui' },
-  { c: 'playlists', t: 'Bitch', desc: 'Bitches vibes', img: 'https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da8403e2401ffbef6ac0513ae294', sq: true, link: 'https://open.spotify.com/playlist/6mFY4Dq0oFCxhWOz2gb7t2' }
+  { c: 'playlists', t: 'Bitch', desc: 'Bitches vibes', img: 'https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da8403e2401ffbef6ac0513ae294', sq: true, link: 'https://open.spotify.com/playlist/6mFY4Dq0oFCxhWOz2gb7t2' },
+  { c: 'playlists', t: 'Sun', desc: 'Cheerful and sunny days', img: 'https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da84b765395fa91bc12b2f5ce846', sq: true, link: 'https://open.spotify.com/playlist/0kKIskldCgk6i1tshXCZ8T' }
 
 ];
 /* === СТРАНИЦА ===
