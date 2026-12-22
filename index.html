@@ -356,6 +356,13 @@ display: flex; align-items: center; justify-content: center; height: 100%;
 .spotify-card { display: flex; flex-direction: column; }
 .spotify-embed { margin: 0; padding: 0; flex: 1; min-height: 152px; display: flex; }
 .spotify-embed iframe { border-radius: 12px; margin: 0 !important; display: block; width: 100%; height: 100% !important; min-height: 152px; flex: 1; }
+.spotify-fallback { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; min-height: 152px; padding: 1.25rem 1.4rem; border-radius: 12px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); }
+.spotify-fallback[hidden] { display: none; }
+.spotify-fallback-text { display: flex; flex-direction: column; gap: .25rem; min-width: 0; }
+.spotify-fallback-title { font-family: 'Unbounded', sans-serif; font-size: 1.05rem; font-weight: 600; color: #fff; }
+.spotify-fallback-artist { font-size: .85rem; color: rgba(255, 255, 255, 0.6); }
+.spotify-fallback-btn { flex: none; padding: .6rem 1.1rem; border-radius: 999px; background: #1DB954; color: #050505; font-weight: 600; font-size: .85rem; text-decoration: none; transition: transform .3s ease, filter .3s ease; }
+.spotify-fallback-btn:hover { transform: translateY(-1px); filter: brightness(1.1); }
 /* === LOCAL TIME === */
 .time-display {
 font-family: 'JetBrains Mono', monospace;
@@ -705,7 +712,14 @@ alert('Email: ' + email);
 <span class="label">Listening on Spotify</span>
 </div>
 <div class="spotify-embed">
-<iframe src="https://open.spotify.com/track/0BXxmb3Pr8haWgsY2kDP7b?utm_source=generator&theme=0" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+<iframe id="spotifyFrame" src="https://open.spotify.com/embed/track/0BXxmb3Pr8haWgsY2kDP7b?utm_source=generator&theme=0" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+<div class="spotify-fallback" id="spotifyFallback" hidden>
+<div class="spotify-fallback-text">
+<span class="spotify-fallback-title">effycore (slowed)</span>
+<span class="spotify-fallback-artist">forworn</span>
+</div>
+<a class="spotify-fallback-btn" href="https://open.spotify.com/track/0BXxmb3Pr8haWgsY2kDP7b" target="_blank" rel="noopener">Открыть в Spotify</a>
+</div>
 </div>
 </div>
 <!-- 2: PC Info -->
@@ -834,5 +848,22 @@ alert('Email: ' + email);
 </div>
 <img class="cat-mascot" src="https://i.postimg.cc/CSQ8JJyk/Cat.png" alt="Cat" />
 </div>
+<script>
+(function () {
+var frame = document.getElementById('spotifyFrame');
+var fallback = document.getElementById('spotifyFallback');
+if (!frame || !fallback) return;
+var probe = new Image();
+var handled = false;
+probe.onload = function () { handled = true; };
+probe.onerror = function () {
+if (handled) return;
+handled = true;
+frame.style.display = 'none';
+fallback.hidden = false;
+};
+probe.src = 'https://open.spotify.com/favicon.ico?t=' + Date.now();
+})();
+</script>
 </body>
 </html>
